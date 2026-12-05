@@ -20,6 +20,8 @@ export default function FloatingBackground({ scene, paused }) {
     let theme = { ...THEMES.top, color: [...THEMES.top.color] };
     const staticMode = () => pausedRef.current || reduced.matches;
     const resize = () => {
+      // Mobile browser chrome can issue resize events during a scroll.
+      if (width === window.innerWidth && height === window.innerHeight) return;
       const oldWidth = width;
       const oldHeight = height;
       const oldShapes = shapes;

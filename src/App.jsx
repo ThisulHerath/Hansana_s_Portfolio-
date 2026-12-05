@@ -9,6 +9,7 @@ import Contact from "./components/Contact";
 import "./App.css";
 import { useRef, useState } from 'react';
 import usePageMotion from './hooks/usePageMotion';
+import useAnchorScroll from './hooks/useAnchorScroll';
 import './motion.css';
 import FloatingBackground from './components/FloatingBackground';
 import useScrollSection from './hooks/useScrollSection';
@@ -20,6 +21,7 @@ export default function App() {
   const [paused, setPaused] = useState(false);
   const pageRef = useRef(null);
   usePageMotion(pageRef, paused);
+  useAnchorScroll(pageRef, paused);
   return (
     <div ref={pageRef} className="portfolio christmas-edition" data-motion={paused ? 'paused' : 'playing'}>
       <FloatingBackground scene={scene} paused={paused} />

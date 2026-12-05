@@ -32,7 +32,7 @@ export default function usePageMotion(root, paused) {
         const visible = entries.filter(entry => entry.isIntersecting);
         visible.forEach((entry, index) => {
           // Start just before entry; do not fade out content already read on screen.
-          const alreadyVisible = entry.boundingClientRect.top < 0;
+          const alreadyVisible = entry.boundingClientRect.top < 0 || animations.size > 8;
           if (!alreadyVisible) reveal(entry.target, Math.min(index * 40, 120));
           observer.unobserve(entry.target);
         });
