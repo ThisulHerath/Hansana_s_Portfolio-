@@ -2,6 +2,7 @@ import { profile } from "../data/content";
 import "./Hero.css";
 import LiquidAccent from './LiquidAccent';
 import { ChristmasLights } from './ChristmasAtmosphere';
+import SantaSleigh from './SantaSleigh';
 
 export default function Hero() {
   return (
@@ -9,7 +10,7 @@ export default function Hero() {
       <div className="hero__grid" aria-hidden="true" />
       <div className="container hero__content">
         <ChristmasLights />
-        <p className="christmas-greeting"><span aria-hidden="true">✦</span> A little festive sparkle. A lot of bright ideas.</p>
+        <div className="christmas-banner"><p className="christmas-greeting"><span aria-hidden="true">✦</span><span className="christmas-greeting__copy"><strong>Merry Christmas & bright ideas.</strong><small>A little festive sparkle from my corner of Colombo.</small></span></p><SantaSleigh /></div>
         <LiquidAccent className="hero__splash" />
         <div className="hero__meta"><span className="availability"><i /> Open to internships</span><span>COLOMBO, LK · PORTFOLIO / 2026</span></div>
         <div className="hero__layout"><div className="hero__intro">
